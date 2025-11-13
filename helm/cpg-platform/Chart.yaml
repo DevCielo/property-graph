@@ -1,0 +1,16 @@
+apiVersion: v2
+name: cpg-platform
+description: Code Property Graph Platform - GraphRAG API for AI Assistants
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - code-analysis
+  - graph-database
+  - ai-assistant
+  - graphrag
+maintainers:
+  - name: CPG Team
+    email: team@cpg-platform.io
+sources:
+  - https://github.com/your-org/property-graph-engine

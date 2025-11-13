@@ -1,0 +1,56 @@
+digraph example_pdg {
+    rankdir=TB;
+    node [shape=box, style=filled];
+
+    pdg_node_0 [label="function: calculate_total", fillcolor="#E0E0E0", shape=box];
+    pdg_node_1 [label="param: prices", fillcolor="#98FB98", shape=box];
+    pdg_node_2 [label="use: prices", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_3 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_4 [label="def: total", fillcolor="#98FB98", shape=box];
+    pdg_node_5 [label="use: total", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_6 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_7 [label="def: tax_rate", fillcolor="#98FB98", shape=box];
+    pdg_node_8 [label="use: tax_rate", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_9 [label="use: prices", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_10 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_11 [label="def: subtotal", fillcolor="#98FB98", shape=box];
+    pdg_node_12 [label="use: subtotal", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_13 [label="use: tax_rate", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_14 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_15 [label="def: total", fillcolor="#98FB98", shape=box];
+    pdg_node_16 [label="use: total", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_17 [label="use: total", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_18 [label="use: subtotal", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_19 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_20 [label="def: final_total", fillcolor="#98FB98", shape=box];
+    pdg_node_21 [label="use: final_total", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_22 [label="use: total", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_23 [label="use: final_total", fillcolor="#FFDAB9", shape=ellipse];
+
+    pdg_node_1 -> pdg_node_2 [color="darkgreen", style=solid, arrowhead=open, label="prices"];
+    pdg_node_3 -> pdg_node_4 [color="orange", style=solid];
+    pdg_node_3 -> pdg_node_5 [color="orange", style=solid];
+    pdg_node_4 -> pdg_node_5 [color="darkgreen", style=solid, arrowhead=open, label="total"];
+    pdg_node_6 -> pdg_node_7 [color="orange", style=solid];
+    pdg_node_6 -> pdg_node_8 [color="orange", style=solid];
+    pdg_node_7 -> pdg_node_8 [color="darkgreen", style=solid, arrowhead=open, label="tax_rate"];
+    pdg_node_1 -> pdg_node_9 [color="darkgreen", style=solid, arrowhead=open, label="prices"];
+    pdg_node_10 -> pdg_node_11 [color="orange", style=solid];
+    pdg_node_10 -> pdg_node_12 [color="orange", style=solid];
+    pdg_node_11 -> pdg_node_12 [color="darkgreen", style=solid, arrowhead=open, label="subtotal"];
+    pdg_node_10 -> pdg_node_13 [color="orange", style=solid];
+    pdg_node_7 -> pdg_node_13 [color="darkgreen", style=solid, arrowhead=open, label="tax_rate"];
+    pdg_node_14 -> pdg_node_15 [color="orange", style=solid];
+    pdg_node_14 -> pdg_node_16 [color="orange", style=solid];
+    pdg_node_15 -> pdg_node_16 [color="darkgreen", style=solid, arrowhead=open, label="total"];
+    pdg_node_14 -> pdg_node_17 [color="orange", style=solid];
+    pdg_node_15 -> pdg_node_17 [color="darkgreen", style=solid, arrowhead=open, label="total"];
+    pdg_node_14 -> pdg_node_18 [color="orange", style=solid];
+    pdg_node_11 -> pdg_node_18 [color="darkgreen", style=solid, arrowhead=open, label="subtotal"];
+    pdg_node_19 -> pdg_node_20 [color="orange", style=solid];
+    pdg_node_19 -> pdg_node_21 [color="orange", style=solid];
+    pdg_node_20 -> pdg_node_21 [color="darkgreen", style=solid, arrowhead=open, label="final_total"];
+    pdg_node_19 -> pdg_node_22 [color="orange", style=solid];
+    pdg_node_15 -> pdg_node_22 [color="darkgreen", style=solid, arrowhead=open, label="total"];
+    pdg_node_20 -> pdg_node_23 [color="darkgreen", style=solid, arrowhead=open, label="final_total"];
+}

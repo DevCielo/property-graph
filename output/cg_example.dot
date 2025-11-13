@@ -1,0 +1,29 @@
+digraph example_cg {
+    rankdir=LR;
+    node [shape=box, style=filled];
+
+    cg_node_0 [label="main", fillcolor="#87CEEB", shape=box, style="filled,rounded"];
+    cg_node_1 [label="read_data", fillcolor="#87CEEB", shape=box, style="filled,rounded"];
+    cg_node_2 [label="validate_data", fillcolor="#87CEEB", shape=box, style="filled,rounded"];
+    cg_node_3 [label="process_data", fillcolor="#87CEEB", shape=box, style="filled,rounded"];
+    cg_node_4 [label="transform_item", fillcolor="#87CEEB", shape=box, style="filled,rounded"];
+    cg_node_5 [label="write_output", fillcolor="#87CEEB", shape=box, style="filled,rounded"];
+    cg_node_6 [label="main -> read_data", fillcolor="#DDA0DD", shape=ellipse, style="filled"];
+    cg_node_7 [label="main -> validate_data", fillcolor="#DDA0DD", shape=ellipse, style="filled"];
+    cg_node_8 [label="main -> process_data", fillcolor="#DDA0DD", shape=ellipse, style="filled"];
+    cg_node_9 [label="main -> write_output", fillcolor="#DDA0DD", shape=ellipse, style="filled"];
+    cg_node_10 [label="process_data -> transform_item", fillcolor="#DDA0DD", shape=ellipse, style="filled"];
+    cg_node_11 [label="write_output -> print", fillcolor="#DDA0DD", shape=ellipse, style="filled"];
+
+    cg_node_0 -> cg_node_6 [color="darkblue", style=solid];
+    cg_node_6 -> cg_node_1 [color="darkblue", style=solid];
+    cg_node_0 -> cg_node_7 [color="darkblue", style=solid];
+    cg_node_7 -> cg_node_2 [color="darkblue", style=solid];
+    cg_node_0 -> cg_node_8 [color="darkblue", style=solid];
+    cg_node_8 -> cg_node_3 [color="darkblue", style=solid];
+    cg_node_0 -> cg_node_9 [color="darkblue", style=solid];
+    cg_node_9 -> cg_node_5 [color="darkblue", style=solid];
+    cg_node_3 -> cg_node_10 [color="darkblue", style=solid];
+    cg_node_10 -> cg_node_4 [color="darkblue", style=solid];
+    cg_node_5 -> cg_node_11 [color="darkblue", style=solid];
+}

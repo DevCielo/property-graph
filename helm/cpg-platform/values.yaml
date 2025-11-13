@@ -1,0 +1,168 @@
+# Default values for cpg-platform
+
+replicaCount: 3
+
+image:
+  repository: cpg-platform/api-server
+  pullPolicy: IfNotPresent
+  tag: "1.0.0"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8000"
+  prometheus.io/path: "/metrics"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+
+securityContext:
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+  hosts:
+    - host: api.cpg-platform.io
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: cpg-platform-tls
+      hosts:
+        - api.cpg-platform.io
+
+resources:
+  limits:
+    cpu: 2000m
+    memory: 4Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+livenessProbe:
+  httpGet:
+    path: /api/v1/health
+    port: 8000
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /api/v1/health
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - cpg-platform
+          topologyKey: kubernetes.io/hostname
+
+# CPG-specific configuration
+cpg:
+  # Authentication
+  authentication:
+    enabled: true
+    apiKeys:
+      - key: "demo_key_123"
+        customer: "demo"
+        rateLimit: 100
+      - key: "prod_key_456"
+        customer: "prod"
+        rateLimit: 1000
+
+  # Rate limiting
+  rateLimiting:
+    enabled: true
+    defaultLimit: 100  # requests per minute
+
+  # Cluster configuration
+  cluster:
+    enabled: false  # Set to true for distributed mode
+    workers: 5
+    basePort: 50000
+
+  # Database
+  database:
+    type: "sqlite"  # sqlite or postgres
+    path: "/data/cpg.db"
+    # For postgres:
+    # host: "postgres.default.svc.cluster.local"
+    # port: 5432
+    # database: "cpg"
+    # user: "cpg"
+    # password: "changeme"
+
+  # Storage
+  storage:
+    enabled: true
+    size: 100Gi
+    storageClass: "standard"
+
+# Monitoring
+monitoring:
+  prometheus:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      interval: 30s
+
+  grafana:
+    enabled: true
+    dashboards:
+      enabled: true
+
+# Kafka (for streaming updates)
+kafka:
+  enabled: false
+  bootstrapServers: "kafka.default.svc.cluster.local:9092"
+  topics:
+    commits: "code-commits"
+    analysis: "analysis-tasks"
+    updates: "graph-updates"

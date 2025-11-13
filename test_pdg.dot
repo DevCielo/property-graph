@@ -1,0 +1,47 @@
+digraph PDG {
+    rankdir=TB;
+    node [shape=box, style=filled];
+
+    pdg_node_0 [label="function: factorial", fillcolor="#E0E0E0", shape=box];
+    pdg_node_1 [label="param: n", fillcolor="#98FB98", shape=box];
+    pdg_node_2 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_3 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_4 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_5 [label="call", fillcolor="#E0E0E0", shape=box];
+    pdg_node_6 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_7 [label="function: fibonacci", fillcolor="#E0E0E0", shape=box];
+    pdg_node_8 [label="param: n", fillcolor="#98FB98", shape=box];
+    pdg_node_9 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_10 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_11 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_12 [label="call", fillcolor="#E0E0E0", shape=box];
+    pdg_node_13 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_14 [label="call", fillcolor="#E0E0E0", shape=box];
+    pdg_node_15 [label="use: n", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_16 [label="function: main", fillcolor="#E0E0E0", shape=box];
+    pdg_node_17 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_18 [label="def: result", fillcolor="#98FB98", shape=box];
+    pdg_node_19 [label="use: result", fillcolor="#FFDAB9", shape=ellipse];
+    pdg_node_20 [label="assignment", fillcolor="#E0E0E0", shape=box];
+    pdg_node_21 [label="def: fib", fillcolor="#98FB98", shape=box];
+    pdg_node_22 [label="use: fib", fillcolor="#FFDAB9", shape=ellipse];
+
+    pdg_node_1 -> pdg_node_2 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_1 -> pdg_node_3 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_1 -> pdg_node_4 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_5 -> pdg_node_6 [color="orange", style=solid];
+    pdg_node_1 -> pdg_node_6 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_8 -> pdg_node_9 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_8 -> pdg_node_10 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_8 -> pdg_node_11 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_12 -> pdg_node_13 [color="orange", style=solid];
+    pdg_node_8 -> pdg_node_13 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_14 -> pdg_node_15 [color="orange", style=solid];
+    pdg_node_8 -> pdg_node_15 [color="darkgreen", style=solid, arrowhead=open, label="n"];
+    pdg_node_17 -> pdg_node_18 [color="orange", style=solid];
+    pdg_node_17 -> pdg_node_19 [color="orange", style=solid];
+    pdg_node_18 -> pdg_node_19 [color="darkgreen", style=solid, arrowhead=open, label="result"];
+    pdg_node_20 -> pdg_node_21 [color="orange", style=solid];
+    pdg_node_20 -> pdg_node_22 [color="orange", style=solid];
+    pdg_node_21 -> pdg_node_22 [color="darkgreen", style=solid, arrowhead=open, label="fib"];
+}

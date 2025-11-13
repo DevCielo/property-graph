@@ -1,0 +1,11 @@
+digraph CFG {
+    rankdir=TB;
+    node [shape=box, style=filled];
+
+    node_0 [label="ENTRY", fillcolor="#90EE90", shape=ellipse];
+    node_1 [label="EXIT", fillcolor="#FFB6C1", shape=ellipse];
+    node_2 [label="module", fillcolor="#ADD8E6", shape=box];
+
+    node_0 -> node_2 [color="black", style=solid];
+    node_2 -> node_1 [color="black", style=solid];
+}
